@@ -1,40 +1,78 @@
-import random
+def is_palindrome(text):
+    cleaned = text.replace(" ", "").lower()
+    reversed_text = ""
 
-def greeting():
+    for char in cleaned:
+        reversed_text = char + reversed_text
 
-  print("Welcome to the word guessing game!")
+    if cleaned == reversed_text:
+        status = "is a palindrome"
+    else:
+        status = "is not a palindrome"
+    return status
 
-word_list = ["Hello", "World", "Python", "Programming"]
-display_word = []
 
-greeting()
-random_word = random.choice(word_list)
+user = input("enter a word to check if its a palindrome : ")
+print(is_palindrome(user))
 
-print(random_word)
-for char in random_word:
-  display_word += "_"
-print(display_word)
 
-game_over = False
-tries = len(random_word) + 3
+# def char_frequency(text):
+#     freq = {}
 
-while not game_over and tries > 0:
+#     for char in text:
+#         if char in freq:
+#             freq[char] += 1
+#         else:
+#             freq[char] = 1
 
-  guess_letter = input("Guess a letter: ").lower()
+#     return freq
 
-  for position in range(len(random_word)):
-    letter = random_word[position].lower()
-    if letter == guess_letter:
-      display_word[position] = random_word[position]
-      print(display_word)
-  if guess_letter not in random_word.lower():
-    tries -= 1
-    print (f"Wrong guess! You have {tries} tries left.")
-    print(display_word)
 
-  if "_" not in display_word:
-    game_over = True
-    print("Congratulations! You guessed the word!")
+# print(char_frequency("lsaflkjiobsefseflijsaf"))
 
+
+# def vowel_check(text):
+
+#     vowels = "aiueo"
+#     count = 0
+
+#     for char in text:
+#         if char.lower() in vowels:
+#             count += 1
+#     return count
+
+
+# print(vowel_check("ks jflosi fosud fsduf osd"))
+
+
+def reverse_words(sentence):
+    # split the sentence into a list [i , love , python]
+    words = sentence.split()
+    reversed_sentence = ""
+
+    for i in range(len(words) - 1, -1, -1):
+        reversed_sentence += words[i] + " "
+
+    return reversed_sentence.strip()
+
+sentence = input("Enter a sentence to reverse: ")
+print(reverse_words(sentence))
+
+
+# # def reverse_words(sentence):
+# #     return " ".join(sentence.split()[::-1])
+
+
+# # print(reverse_words("I love python"))
+
+# # # keyword
+
+
+# # def name(first, second, last):
+
+# #     print("hello", first, second, last)
+
+
+# # name(second="Ramadhan", first="Hilal", last="hydrococo")
 
 
